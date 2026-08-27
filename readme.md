@@ -46,6 +46,28 @@ nbproject
 
 The filtering is applied recursively at every level via `GenericProjectLogicalViewProvider.FilteredChildren`.
 
+### File Rename
+
+Files in the project tree can be renamed directly. The node name uses the full file name (including the extension), so renaming supports changing the extension as well:
+
+- Renaming `config.yaml` to `settings.json` changes both the name and the extension.
+- Renaming `config.yaml` to `report` preserves the original extension, resulting in `report.yaml`.
+- A trailing dot (`plain.`) removes the extension.
+- A leading dot (`.gitignore`) creates a dot-file.
+
+After a rename, the stale data object is disposed and the parent folder is rescanned so that the editor and project tree reflect the new file type immediately.
+
+### Project Management
+
+The project supports standard NetBeans project management operations through the action provider:
+
+- **Delete** - Deletes the project folder and its contents.
+- **Copy** - Copies the project to a new location.
+- **Move** - Moves the project to a different location.
+- **Rename** - Renames the project folder.
+
+These operations are available from the project context menu and delegate to NetBeans' default project operations.
+
 ---
 
 ## Features
@@ -207,6 +229,8 @@ The tests cover:
 - Action provider commands (`GenericProjectActionProviderTest`)
 - Project information, icons and resources (`GenericProjectTest`)
 - Logical view tree filtering and path resolution (`GenericProjectLogicalViewProviderTest`)
+- Extension-aware file rename on child nodes (`ChildNodeRenameTest`)
+- Tree refresh and data object recreation after rename (`TreeRenameRefreshTest`)
 
 ---
 

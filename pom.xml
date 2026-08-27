@@ -156,7 +156,7 @@
                         <org.openide.util.Lookup>enginaar.modernity.genericprojects.TestLookup</org.openide.util.Lookup>
                     </systemPropertyVariables>
                 </configuration>
-                <version>2.15</version>
+                <version>3.2.5</version>
             </plugin>
 
             <plugin>
